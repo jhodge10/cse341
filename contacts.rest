@@ -2,4 +2,4 @@
 GET http://localhost:3000/contacts
 
 ### Get single contact
-GET http://localhost:3000/contacts/YOUR_ID_HERE 
+GET http://localhost:3000/contacts/YOUR_ID_HERE

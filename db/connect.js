@@ -14,4 +14,4 @@ const connectDB = async () => {
   return db;
 };
 
-module.exports = connectDB;
+module.exports = connectDB; 

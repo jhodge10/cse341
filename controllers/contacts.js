@@ -20,7 +20,7 @@ const getSingleContact = async (req, res) => {
     const id = new ObjectId(req.params.id);
 
     const contact = await db
-      .collection("contacts")
+      .collection("contacts") 
       .findOne({ _id: id });
 
     res.json(contact);

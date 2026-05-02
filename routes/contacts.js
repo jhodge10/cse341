@@ -9,4 +9,4 @@ const {
 router.get("/", getAllContacts);
 router.get("/:id", getSingleContact);
 
-module.exports = router;
+module.exports = router; 
