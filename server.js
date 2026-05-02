@@ -1,5 +1,9 @@
 const express = require('express');
+require("dotenv").config();
+
 const app = express();
+
+app.use("/contacts", require("./routes/contacts"));
 
 const nameRoute = require('./routes/nameRoute');
 
