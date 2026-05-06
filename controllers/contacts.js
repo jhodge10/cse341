@@ -1,10 +1,10 @@
-const connectDB = require("../db/connect");
+const mongodb = require("../db/connect");
 const { ObjectId } = require("mongodb");
 
 // GET all contacts
 const getAllContacts = async (req, res) => {
   try {
-    const db = await connectDB();
+    const db = mongodb.getDb();
     const result = await db.collection("contacts").find();
     const contacts = await result.toArray();
     res.json(contacts);
@@ -16,11 +16,11 @@ const getAllContacts = async (req, res) => {
 // GET single contact by ID
 const getSingleContact = async (req, res) => {
   try {
-    const db = await connectDB();
+    const db = mongodb.getDb();
     const id = new ObjectId(req.params.id);
 
     const contact = await db
-      .collection("contacts") 
+      .collection("contacts")
       .findOne({ _id: id });
 
     res.json(contact);

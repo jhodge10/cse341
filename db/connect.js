@@ -1,17 +1,30 @@
-const { MongoClient } = require("mongodb");
-require("dotenv").config();
+const MongoClient = require('mongodb').MongoClient;
 
-const client = new MongoClient(process.env.MONGODB_URI);
+let _db;
 
-let db;
+const initDb = (callback) => {
+  if (_db) {
+    return callback(null, _db);
+  }
 
-const connectDB = async () => {
-  if (db) return db;
-
-  await client.connect();
-  db = client.db(); // uses DB from connection string
-  console.log("Connected to MongoDB");
-  return db;
+  MongoClient.connect(process.env.MONGODB_URI)
+    .then((client) => {
+      _db = client.db();
+      callback(null, _db);
+    })
+    .catch((err) => {
+      callback(err);
+    });
 };
 
-module.exports = connectDB; 
+const getDb = () => {
+  if (!_db) {
+    throw Error('Database not initialized');
+  }
+  return _db;
+};
+
+module.exports = {
+  initDb,
+  getDb
+};

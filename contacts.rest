@@ -1,5 +1,29 @@
-### Get all contacts
+### Get All Contacts
 GET http://localhost:3000/contacts
 
-### Get single contact
-GET http://localhost:3000/contacts/YOUR_ID_HERE
+### Create Contact
+POST http://localhost:3000/contacts
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane@email.com",
+  "favoriteColor": "green",
+  "birthday": "1995-05-05"
+}
+
+### Update Contact
+PUT http://localhost:3000/contacts/{id}
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane@email.com",
+  "favoriteColor": "red",
+  "birthday": "1995-05-05"
+}
+
+### Delete Contact
+DELETE http://localhost:3000/contacts/{id}
